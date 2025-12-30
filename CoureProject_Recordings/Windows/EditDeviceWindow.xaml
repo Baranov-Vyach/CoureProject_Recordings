@@ -1,0 +1,18 @@
+﻿<Window x:Class="CoureProject_Recordings.Windows.EditDeviceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CoureProject_Recordings.Windows"
+        mc:Ignorable="d"
+        Title="EditDeviceWindow" Height="471" Width="313">
+    <Grid>
+        <ComboBox Name="ManufacturerComboBox" HorizontalAlignment="Center" Margin="0,118,0,0" VerticalAlignment="Top" Width="180" Height="35"/>
+        <ComboBox Name="LocationComboBox" HorizontalAlignment="Center" Margin="0,184,0,0" VerticalAlignment="Top" Width="180" Height="35"/>
+        <Label Content="Manufacturer" HorizontalAlignment="Center" Margin="0,92,0,0" VerticalAlignment="Top" FontSize="16"/>
+        <Label Content="Location" HorizontalAlignment="Center" Margin="0,158,0,0" VerticalAlignment="Top" FontSize="16"/>
+        <TextBox x:Name="DeviceNameTextBox" HorizontalAlignment="Center" Margin="0,52,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="180" Height="35"/>
+        <Label Content="Device's name" HorizontalAlignment="Center" Margin="0,21,0,0" VerticalAlignment="Top" FontSize="16"/>
+        <Button x:Name="SaveChangesButton" Content="Save Changes" HorizontalAlignment="Center" Margin="0,309,0,0" VerticalAlignment="Top" Width="106" Height="41" FontSize="16" Click="SaveChangesButton_Click"/>
+    </Grid>
+</Window>

@@ -1,0 +1,89 @@
+﻿<Window x:Class="CoureProject_Recordings.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CoureProject_Recordings"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="464" Width="998">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55*"/>
+            <RowDefinition Height="350*"/>
+            <RowDefinition Height="43*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Name="SearchTextBox" TextChanged="SearchTextBox_TextChanged" Grid.Column="1" HorizontalAlignment="Left" Margin="8,8,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="437" Height="35" VerticalContentAlignment="Center" FontSize="16"/>
+            <Image HorizontalAlignment="Left" Height="39" Margin="450,6,0,0" VerticalAlignment="Top" Width="39" Source="/Icons/SearchIcon.png" RenderTransformOrigin="0.926,0.515" Grid.Column="1"/>
+        </Grid>
+        <ToolBar Name="RecordToolBar" Grid.Column="0" Grid.Row="0" Margin="0,0,499,0">
+            <Button Name="AddButtonTB" Click="AddRecord_Click">
+                <Image Source="/Icons/AddButton.png"/>
+            </Button>
+            <Button x:Name="DeleteButtonTB" Click="DeleteRecord_Click">
+                <Image Source="/Icons/DeleteButton.png"/>
+            </Button>
+            <Button x:Name="EditButtonTB" Click="EditRecord_Click">
+                <Image Source="/Icons/EditButton.png"/>
+            </Button>
+            <Button Click="PlayVideo_Click" >
+                <Image Source="/Icons/PlayButton.png"/>
+            </Button>
+        </ToolBar>
+        <ToolBar Name="DeviceToolBar"  Grid.Column="0" Grid.Row="0" Margin="0,0,499,0" Visibility="Hidden">
+            <Button Click="AddDevice_Click">
+                <Image Source="/Icons/AddButton.png"/>
+            </Button>
+            <Button Click="DeleteDevice_Click">
+                <Image Source="/Icons/DeleteButton.png"/>
+            </Button>
+            <Button Click="EditDevice_Click">
+                <Image Source="/Icons/EditButton.png"/>
+            </Button>
+        </ToolBar>
+        <DataGrid Name="RecordDataGrid" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0,1,0,2" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding RecordList}" Grid.Row="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Device's name" Binding="{Binding DeviceName}" Width="*"/>
+                <DataGridTextColumn Header="User's name" Binding="{Binding UserName}" Width="*"/>
+                <DataGridTextColumn Header="Recording start time" Binding="{Binding RecordStartTime}" Width="*"/>
+                <DataGridTextColumn Header="Recording end time" Binding="{Binding RecordEndTime}" Width="*"/>
+                <DataGridTextColumn Header="Recording file path" Binding="{Binding RecordFilePath}" Width="*"/>
+            </DataGrid.Columns>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Delete selected item" Click="DeleteRecord_Click"/>
+                    <MenuItem Header="Add new record" Click="AddRecord_Click"/>
+                    <MenuItem Header="Edit selected item" Click="EditRecord_Click"/>
+                    <MenuItem Header="Play video" Click="PlayVideo_Click"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+        </DataGrid>
+        <DataGrid Name="DeviceDataGrid" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0,1,0,2" IsReadOnly="True" Visibility="Hidden" AutoGenerateColumns="False" ItemsSource="{Binding DeviceList}" Grid.Row="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Device's name" Binding="{Binding DeviceName}" Width="*"/>
+                <DataGridTextColumn Header="Manufacturer's name" Binding="{Binding ManufacturerName}" Width="*"/>
+                <DataGridTextColumn Header="Location's name" Binding="{Binding LocationName}" Width="*"/>
+            </DataGrid.Columns>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Delete selected item" Click="DeleteDevice_Click"/>
+                    <MenuItem Header="Add new device" Click="AddDevice_Click"/>
+                    <MenuItem Header="Edit selected item" Click="EditDevice_Click"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+        </DataGrid>
+        <Menu Margin="679,5,10,17" Grid.Row="2">
+            <MenuItem Header="Edit Users" Click="EditUsers_Click"/>
+            <MenuItem Header="Edit Manufacturers" Click="EditManufacturers_Click"/>
+            <MenuItem Header="Edit Locations" Click="EditLocations_Click"/>
+        </Menu>
+        <RadioButton Name="ShowRecordsButton" Content="Record" Checked="ShowRecordsButton_Checked" Unchecked="ShowRecordsButton_Unchecked" IsChecked="True"  HorizontalAlignment="Left" Margin="10,3,0,0" VerticalAlignment="Top" Grid.Row="2" Height="15" Width="56"/>
+        <RadioButton Name="ShowDevicesButton" Content="Device" Checked="ShowDevicesButton_Checked" Unchecked="ShowDevicesButton_Unchecked" IsChecked="False" HorizontalAlignment="Left" Margin="82,3,0,0" VerticalAlignment="Top" Grid.Row="2" Height="15" Width="54"/>
+    </Grid>
+</Window>
